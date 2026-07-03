@@ -18,9 +18,11 @@ import datetime as dt
 import json
 from pathlib import Path
 
+import html_report
 import ollama_client
 import report
 import runner
+import sysinfo
 
 HERE = Path(__file__).parent
 
@@ -68,16 +70,19 @@ def main() -> int:
     out_dir = Path(args.out)
     out_dir.mkdir(parents=True, exist_ok=True)
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S")
-    meta = {"timestamp": stamp, "host": args.host, "n_tasks": len(tasks)}
+    specs = sysinfo.collect(args.host)
+    meta = {"timestamp": stamp, "host": args.host, "n_tasks": len(tasks), "system": specs}
 
     (out_dir / f"run-{stamp}.json").write_text(
         json.dumps({"meta": meta, "results": results}, indent=2))
     md = report.render(results, meta)
-    report_path = out_dir / f"report-{stamp}.md"
-    report_path.write_text(md)
+    (out_dir / f"report-{stamp}.md").write_text(md)
+    html_path = out_dir / f"report-{stamp}.html"
+    html_path.write_text(html_report.render(results, meta, specs))
 
     print("\n" + md.split("## Detail")[0])
-    print(f"Full report: {report_path}")
+    print(f"HTML report: {html_path}")
+    print(f"  open {html_path}")
     return 0
 
 

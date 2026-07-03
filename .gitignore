@@ -1,7 +1,4 @@
-# benchmark run outputs
-benchmark/results/*.json
-benchmark/results/*.md
-!benchmark/results/.gitkeep
+# benchmark run outputs are committed on purpose (kept as a history of results)
 
 # python
 __pycache__/

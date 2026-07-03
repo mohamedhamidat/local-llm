@@ -20,6 +20,11 @@ def render(results: list[dict], meta: dict) -> str:
     lines.append(f"- Run: {meta['timestamp']}")
     lines.append(f"- Host: {meta['host']}")
     lines.append(f"- Tasks: {meta['n_tasks']}  |  Models: {', '.join(models)}")
+    sysinfo = meta.get("system") or {}
+    if sysinfo:
+        spec = " | ".join(f"{k}: {sysinfo[k]}" for k in
+                          ["chip", "cpu_cores", "memory", "os", "ollama"] if sysinfo.get(k))
+        lines.append(f"- System: {spec}")
     lines.append("")
 
     # Leaderboard

@@ -52,11 +52,16 @@ coding tasks against one or more Ollama models and measures:
 - **Throughput** — tokens/second (prompt eval + generation)
 - **Tool-use fidelity** — does the model emit valid tool-call JSON when asked
 
+Each run produces a **rendered HTML report** (leaderboard, category matrix,
+per-task detail) plus markdown and JSON, and auto-captures the current system
+spec so results stay honest if you change hardware.
+
 Quick start:
 
 ```bash
 cd benchmark
 python3 run.py --models qwen3-coder:30b,gemma4:e4b
+# → opens results/report-<timestamp>.html
 ```
 
 ## Layout
