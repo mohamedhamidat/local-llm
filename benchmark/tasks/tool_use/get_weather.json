@@ -1,0 +1,27 @@
+{
+  "category": "tool_use",
+  "title": "Emit a valid tool call",
+  "system": "You are a coding agent with access to tools. When a tool is relevant, call it instead of answering in prose.",
+  "prompt": "What is the current temperature in Paris, France? Use the available tool.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "get_weather",
+        "description": "Get the current weather for a city.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "city": {"type": "string", "description": "City name, e.g. 'Paris'"}
+          },
+          "required": ["city"]
+        }
+      }
+    }
+  ],
+  "check": {
+    "type": "tool_call",
+    "function": "get_weather",
+    "args": {"city": "Paris"}
+  }
+}

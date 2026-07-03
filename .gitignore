@@ -1,0 +1,13 @@
+# benchmark run outputs
+benchmark/results/*.json
+benchmark/results/*.md
+!benchmark/results/.gitkeep
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.python-version
+
+# macOS
+.DS_Store

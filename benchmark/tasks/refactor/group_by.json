@@ -1,0 +1,9 @@
+{
+  "category": "refactor",
+  "title": "Refactor nested loop into a grouping function",
+  "prompt": "Refactor the logic below into a single reusable function `group_by(items, key_fn)` that returns a dict mapping each key to the list of items with that key, preserving input order within each group. Respond with only the code in a single Python code block.\n\n```python\n# groups words by their first letter\nwords = ['apple','avocado','banana','cherry','blueberry']\nresult = {}\nfor w in words:\n    k = w[0]\n    if k not in result:\n        result[k] = []\n    result[k].append(w)\n```",
+  "check": {
+    "type": "code_test",
+    "test": "r = group_by(['apple','avocado','banana','cherry','blueberry'], lambda w: w[0])\nassert r == {'a':['apple','avocado'],'b':['banana','blueberry'],'c':['cherry']}, r\nassert group_by([], lambda x: x) == {}\nassert group_by([1,2,3,4], lambda n: n%2) == {1:[1,3],0:[2,4]}\nprint('ok')"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "category": "instruction",
+  "title": "Strict output format (JSON only)",
+  "prompt": "Extract the fields from this sentence and respond with ONLY a JSON object, no prose, no explanation: 'Order 4471 for 3 units of SKU-99 ships to Berlin.' Use exactly these keys: order_id (int), quantity (int), sku (string), destination (string).",
+  "check": {
+    "type": "json_equals",
+    "expected": {"order_id": 4471, "quantity": 3, "sku": "SKU-99", "destination": "Berlin"}
+  }
+}

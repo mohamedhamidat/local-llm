@@ -1,0 +1,9 @@
+{
+  "category": "coding",
+  "title": "Parse a simple INI string",
+  "prompt": "Write a Python function `parse_ini(text)` that parses a simple INI-format string into a nested dict of {section: {key: value}}. Lines starting with '[' open a section; 'key = value' lines add entries to the current section (strip whitespace around keys and values). Ignore blank lines and lines starting with '#'. Respond with only the code in a single Python code block.",
+  "check": {
+    "type": "code_test",
+    "test": "s='''[db]\\nhost = localhost\\nport = 5432\\n\\n# comment\\n[auth]\\ntoken=abc123\\n'''\nr=parse_ini(s)\nassert r=={'db':{'host':'localhost','port':'5432'},'auth':{'token':'abc123'}}, r\nprint('ok')"
+  }
+}

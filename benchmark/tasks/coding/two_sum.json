@@ -1,0 +1,9 @@
+{
+  "category": "coding",
+  "title": "Two Sum",
+  "prompt": "Write a Python function `two_sum(nums, target)` that returns the indices of the two numbers in the list `nums` that add up to `target`. Assume exactly one solution exists. Return the answer as a list of two ints. Respond with only the code in a single Python code block.",
+  "check": {
+    "type": "code_test",
+    "test": "assert sorted(two_sum([2,7,11,15], 9)) == [0,1]\nassert sorted(two_sum([3,2,4], 6)) == [1,2]\nassert sorted(two_sum([3,3], 6)) == [0,1]\nprint('ok')"
+  }
+}
