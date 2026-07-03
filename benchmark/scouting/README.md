@@ -64,7 +64,7 @@ apples-to-apples number on this machine:
 ```bash
 ollama pull <model>
 cd benchmark
-python3 run.py --models <model>,qwen3-coder:30b,gemma4:e4b
+python3 run.py --models <model>,qwen3-coder:30b
 ```
 
 If it wins on this repo's own tasks (not just published benchmarks), update
