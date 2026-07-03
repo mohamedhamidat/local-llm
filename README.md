@@ -2,45 +2,13 @@
 
 Workspace dedicated to running and evaluating local LLMs via [Ollama](https://ollama.com).
 
-The goal: use local models as **coding agents** (autonomous dev assistants) and
-have a repeatable way to measure how good each model actually is at that job.
+**What this repo is for:** use local models as **coding agents** (autonomous dev
+assistants) and have a repeatable, hardware-aware way to measure how good each
+model actually is at that job — correctness, latency, throughput, and tool-use.
 
-## Machine
-
-| | |
-|---|---|
-| Chip | Apple M4 Pro (14 cores) |
-| Memory | 48 GB unified |
-| OS | macOS (darwin 25.5) |
-| Ollama | 0.30.10 |
-
-With 48 GB of unified memory the practical ceiling is a single ~30B Q4 model
-(~18 GB weights + KV cache) with room to spare, or two smaller models loaded at
-once. Long contexts (agent transcripts, whole files) grow the KV cache fast, so
-watch memory when pushing past ~32K tokens.
-
-## Models installed
-
-Run `ollama list` for the live list. As of last update:
-
-| Model | Params | Quant | Context | Capabilities | Notes |
-|---|---|---|---|---|---|
-| `qwen3-coder:30b` | 30.5B (MoE) | Q4_K_M | 262K | completion, **tools** | Primary coding-agent model. MoE keeps it fast for its size. |
-| `gemma4:e4b` | 8B | Q4_K_M | 131K | completion, tools, **vision, audio, thinking** | Small, multimodal, fast. Good for quick tasks / lower latency. |
-
-### Everyday commands
-
-```bash
-ollama list                 # installed models
-ollama ps                   # what's loaded in memory right now
-ollama run qwen3-coder:30b  # interactive chat
-ollama pull <model>         # download a model
-ollama rm <model>           # delete a model
-
-# HTTP API (default port 11434)
-curl http://localhost:11434/api/tags        # list models
-curl http://localhost:11434/api/generate -d '{"model":"gemma4:e4b","prompt":"hi","stream":false}'
-```
+Models come and go, so nothing here is pinned to a specific one. Point the
+[benchmark](#benchmark) at whatever you have installed (`ollama list`) and it
+records the models and machine it ran on into every report.
 
 ## Benchmark
 
@@ -60,8 +28,9 @@ Quick start:
 
 ```bash
 cd benchmark
-python3 run.py --models qwen3-coder:30b,gemma4:e4b
-# → opens results/report-<timestamp>.html
+python3 run.py                       # all installed models, all tasks
+python3 run.py --models <model-a>,<model-b>   # or pick specific ones
+# → writes + opens results/report-<timestamp>.html
 ```
 
 ## Layout
@@ -72,6 +41,6 @@ local-llm/
 ├── benchmark/           # model evaluation harness
 │   ├── run.py           # CLI entrypoint
 │   ├── tasks/           # task dataset (one JSON file per task)
-│   └── results/         # run outputs (gitignored)
+│   └── results/         # run outputs (committed as a result history)
 └── models/              # notes / Modelfiles for custom models (optional)
 ```
