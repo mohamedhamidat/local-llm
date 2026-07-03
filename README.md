@@ -33,6 +33,14 @@ python3 run.py --models <model-a>,<model-b>   # or pick specific ones
 # → writes + opens results/report-<timestamp>.html
 ```
 
+## Model scouting
+
+[`benchmark/scouting/`](./benchmark/scouting/) tracks whether a newer open-weight model
+could beat whatever's currently installed, given this machine's memory ceiling. It runs
+automatically once a week and drops a dated `candidates-<date>.md` report with a
+shortlist and `ollama pull` commands to test. Check there before manually hunting for
+new models.
+
 ## Layout
 
 ```
