@@ -1,0 +1,9 @@
+{
+  "category": "instruction",
+  "title": "Strict nested JSON with types and order",
+  "prompt": "Read this sentence and respond with ONLY a JSON object, no prose and no explanation: 'Alice is 30 years old, has two roles (admin then editor), and her account is active.' Use exactly these keys with these types: name (string), age (int), roles (array of strings, in the order mentioned), active (boolean).",
+  "check": {
+    "type": "json_equals",
+    "expected": {"name": "Alice", "age": 30, "roles": ["admin", "editor"], "active": true}
+  }
+}
