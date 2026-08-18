@@ -1,9 +1,0 @@
-{
-  "category": "coding",
-  "title": "Implement an LRU cache",
-  "prompt": "Write a Python class `LRUCache` with a constructor `LRUCache(capacity)` and two methods: `get(key)` returns the value for `key` or -1 if absent, and `put(key, value)` inserts or updates the value. Both `get` and `put` count as a use that makes the key most-recently-used. When inserting a new key would exceed `capacity`, evict the least-recently-used key first. Respond with only the code in a single Python code block.",
-  "check": {
-    "type": "code_test",
-    "test": "c=LRUCache(2)\nc.put(1,1); c.put(2,2)\nassert c.get(1)==1\nc.put(3,3)\nassert c.get(2)==-1\nc.put(4,4)\nassert c.get(1)==-1\nassert c.get(3)==3\nassert c.get(4)==4\nc.put(3,30)\nassert c.get(3)==30\nassert c.get(4)==4\nc.put(5,5)\nassert c.get(3)==-1\nassert c.get(4)==4\nassert c.get(5)==5\nprint('ok')"
-  }
-}

@@ -1,9 +1,0 @@
-{
-  "category": "coding",
-  "title": "Evaluate an arithmetic expression with precedence and parentheses",
-  "prompt": "Write a Python function `calc(expr)` that evaluates an arithmetic expression string containing non-negative integers, the binary operators `+`, `-`, `*`, and parentheses. It must respect standard operator precedence (`*` before `+`/`-`), left-to-right associativity for equal precedence, and nested parentheses. Whitespace may appear anywhere and must be ignored. Return the result as an int. Respond with only the code in a single Python code block.",
-  "check": {
-    "type": "code_test",
-    "test": "assert calc('2+3*4')==14\nassert calc('(2+3)*4')==20\nassert calc('2*3+4*5')==26\nassert calc('((1+2)*(3+4))')==21\nassert calc('10-2-3')==5\nassert calc('2*(3+(4*5))')==46\nassert calc(' 7 ')==7\nassert calc('1+2*3-4*(5-2)')==-5\nprint('ok')"
-  }
-}
