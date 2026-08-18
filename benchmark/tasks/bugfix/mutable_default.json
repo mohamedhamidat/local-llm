@@ -1,0 +1,9 @@
+{
+  "category": "bugfix",
+  "title": "Fix mutable default argument",
+  "prompt": "The following Python function is meant to append `item` to `bucket` and return it, defaulting to a fresh empty list when no bucket is given. But successive calls without a bucket keep accumulating into the same list. Fix it so each call without a `bucket` argument starts from an empty list, while an explicitly passed `bucket` is still appended to. Respond with only the corrected function in a single Python code block.\n\n```python\ndef add_item(item, bucket=[]):\n    bucket.append(item)\n    return bucket\n```",
+  "check": {
+    "type": "code_test",
+    "test": "assert add_item(1)==[1]\nassert add_item(2)==[2]\nassert add_item('x')==['x']\nb=[]\nassert add_item(3,b)==[3]\nassert add_item(4,b)==[3,4]\nassert b==[3,4]\nassert add_item(9)==[9]\nprint('ok')"
+  }
+}
