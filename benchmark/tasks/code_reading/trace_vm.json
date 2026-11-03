@@ -1,0 +1,20 @@
+{
+  "category": "code_reading",
+  "title": "Trace a small stack VM by hand",
+  "prompt": "Here is a tiny stack-machine interpreter and a program for it. Work out exactly what `run(PROGRAM)` returns, without executing anything.\n\n```python\ndef run(program):\n    stack, out, regs, pc = [], [], {}, 0\n    while pc < len(program):\n        op, *args = program[pc].split()\n        pc += 1\n        if op == \"push\": stack.append(int(args[0]))\n        elif op == \"dup\": stack.append(stack[-1])\n        elif op == \"swap\": stack[-1], stack[-2] = stack[-2], stack[-1]\n        elif op == \"pop\": stack.pop()\n        elif op in (\"add\", \"sub\", \"mul\", \"mod\"):\n            b, a = stack.pop(), stack.pop()\n            stack.append({\"add\": a + b, \"sub\": a - b, \"mul\": a * b, \"mod\": a % b}[op])\n        elif op == \"store\": regs[args[0]] = stack.pop()\n        elif op == \"load\": stack.append(regs.get(args[0], 0))\n        elif op == \"jz\":\n            if stack.pop() == 0: pc = int(args[0])\n        elif op == \"jmp\": pc = int(args[0])\n        elif op == \"print\": out.append(stack[-1])\n    return {\"output\": out, \"stack\": stack}\n\nPROGRAM = [\"push 6\", \"store n\", \"push 100\", \"store t\", \"load n\", \"jz 23\", \"load n\", \"push 3\", \"mod\", \"jz 18\", \"load n\", \"dup\", \"mul\", \"print\", \"load t\", \"swap\", \"sub\", \"store t\", \"load n\", \"push 1\", \"sub\", \"store n\", \"jmp 4\", \"load t\", \"print\"]\n```\n\nRespond with only the returned value as a single JSON object with keys \"output\" and \"stack\", and nothing else.",
+  "check": {
+    "type": "json_equals",
+    "expected": {
+      "output": [
+        25,
+        16,
+        4,
+        1,
+        54
+      ],
+      "stack": [
+        54
+      ]
+    }
+  }
+}

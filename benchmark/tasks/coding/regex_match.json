@@ -1,0 +1,10 @@
+{
+  "category": "coding",
+  "title": "Implement a small regex matcher without the re module",
+  "prompt": "Write a Python function `match(pattern, text)` that returns True if `pattern` matches the *entire* string `text`, else False. Do not use the `re` module (or any regex library). Supported syntax:\n- a literal character matches itself\n- `.` matches any single character\n- `*`, `+`, `?` apply to the immediately preceding atom (zero-or-more, one-or-more, zero-or-one)\n- `[...]` is a character class: listed characters and ranges like `a-z`; `[^...]` negates it; inside a class, `.` `*` `+` `?` are literal\n- `\\` escapes the next character so it is matched literally (e.g. `\\.` matches a dot)\nPatterns are always well-formed. It must stay fast on adversarial inputs such as many consecutive starred atoms against a long non-matching string. Respond with only the code in a single Python code block.",
+  "check": {
+    "type": "code_test",
+    "timeout": 10,
+    "test": "# --- tests ---\n_src = open(__file__).read().split('# --- tests ---')[0]\nassert 'import re' not in _src and 'from re ' not in _src, 'used re module'\nassert match('a*b','aaab') and match('a*b','b')\nassert not match('a+b','b') and match('a+b','aab')\nassert match('colou?r','color') and match('colou?r','colour') and not match('colou?r','colouur')\nassert match('[a-c]+x','abcx') and not match('[a-c]+x','abdx')\nassert match('[^0-9]+','abc') and not match('[^0-9]+','ab1')\nassert match('a.c','abc') and not match('a.c','ac')\nassert match(r'a\\.c','a.c') and not match(r'a\\.c','abc')\nassert match(r'\\*+','***') and not match(r'\\*+','')\nassert match('[.]','.') and not match('[.]','a')\nassert match('','') and match('x*','') and not match('','a')\nassert not match('ab','abc') and not match('bc','abc')\nassert match('.*','anything at all')\nassert match('[a-z0-9_]+@[a-z]+[.]com','dev_42@example.com')\nassert not match('a*'*12 + 'b', 'a'*40 + 'c'), 'adversarial'\nprint('ok')"
+  }
+}

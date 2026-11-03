@@ -15,6 +15,8 @@ not trivia. Categories:
 | `refactor` | Restructure code without changing behavior | Extract/rename/dedup while keeping tests green. |
 | `tool_use` | Emit a well-formed tool call | An agent that can't call tools reliably can't act. |
 | `instruction` | Follow strict output format | Agent scaffolds parse model output — format drift breaks them. |
+| `test_writing` | Write tests that catch bugs | Scored against a correct impl (must pass) and several mutants (each must be caught). |
+| `code_reading` | Trace code precisely without running it | Agents must predict behavior before editing; small slips compound. |
 
 ## Task schema
 

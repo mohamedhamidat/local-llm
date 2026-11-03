@@ -1,0 +1,102 @@
+{
+  "category": "tool_use",
+  "title": "Pick the right tool among several and infer its arguments",
+  "system": "You are a coding agent working in a Python repo. Source modules live in src/<name>.py and each has exactly one test file at tests/test_<name>.py. When a tool is relevant, call it instead of answering in prose.",
+  "prompt": "Login is broken. Run just the login-related tests for the auth module, with verbose output so we can see each test name.",
+  "tools": [
+    {
+      "type": "function",
+      "function": {
+        "name": "read_file",
+        "description": "Read a file from the repo.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "search_code",
+        "description": "Search the codebase for a string.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string"
+            },
+            "path_glob": {
+              "type": "string",
+              "description": "Optional glob to limit the search"
+            }
+          },
+          "required": [
+            "query"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "run_tests",
+        "description": "Run pytest on one test file, optionally filtered.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Test file to run"
+            },
+            "keyword": {
+              "type": "string",
+              "description": "Only run tests whose names contain this substring (pytest -k)"
+            },
+            "verbose": {
+              "type": "boolean",
+              "description": "Show each test name (pytest -v)"
+            }
+          },
+          "required": [
+            "path"
+          ]
+        }
+      }
+    },
+    {
+      "type": "function",
+      "function": {
+        "name": "git_diff",
+        "description": "Show the diff against a git ref.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "ref": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "ref"
+          ]
+        }
+      }
+    }
+  ],
+  "check": {
+    "type": "tool_call",
+    "function": "run_tests",
+    "args": {
+      "path": "tests/test_auth.py",
+      "keyword": "login",
+      "verbose": true
+    }
+  }
+}
